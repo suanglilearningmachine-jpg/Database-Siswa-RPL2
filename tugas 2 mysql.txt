@@ -1,0 +1,95 @@
+Buat database siswaRPL dengan tabel siswa, jurusan, dan guru.
+
+
+1. Buat Database & Pilih
+CREATE DATABASE IF NOT EXISTS siswaRPL;
+USE siswaRPL;
+
+
+2. Buat Tabel jurusan
+
+CREATE TABLE jurusan (
+    id_jurusan INT AUTO_INCREMENT PRIMARY KEY,
+    nama_jurusan VARCHAR(100) NOT NULL
+);
+
+
+Contoh data:
+
+INSERT INTO jurusan (nama_jurusan) VALUES
+('Rekayasa Perangkat Lunak'),
+('Teknik Komputer dan Jaringan'),
+('Multimedia');
+
+
+
+
+3. Buat Tabel guru
+
+CREATE TABLE guru (
+    id_guru INT AUTO_INCREMENT PRIMARY KEY,
+    nama_guru VARCHAR(100) NOT NULL,
+    nip VARCHAR(20) UNIQUE,
+    mata_pelajaran VARCHAR(100)
+);
+
+
+Contoh data:
+
+INSERT INTO guru (nama_guru, nip, mata_pelajaran) VALUES
+('Suangli', '1980123456', 'Basis Data'),
+('Radiffa Gunawan', '1980456789', 'Pemrograman Web');
+
+
+
+
+4. Buat Tabel siswa
+
+Tabel siswa kita hubungkan ke jurusan dan wali_kelas (guru) supaya ada relasi.
+
+CREATE TABLE siswa (
+    id_siswa INT AUTO_INCREMENT PRIMARY KEY,
+    nama_siswa VARCHAR(100) NOT NULL,
+    nis VARCHAR(20) UNIQUE,
+    alamat TEXT,
+    id_jurusan INT,
+    id_guru INT,
+    FOREIGN KEY (id_jurusan) REFERENCES jurusan(id_jurusan),
+    FOREIGN KEY (id_guru) REFERENCES guru(id_guru)
+);
+
+Contoh data:
+
+INSERT INTO siswa (nama_siswa, nis, alamat, id_jurusan, id_guru) VALUES
+('Acha Syahkir', '2023001', 'Medan', 1, 1),
+('Al-Fathan', '2023002', 'Binjai', 1, 1),
+('Joko Saputra', '2023003', 'Medan', 2, 2);
+
+
+
+5. Cek Hasil
+
+SELECT s.id_siswa, s.nama_siswa, s.nis, j.nama_jurusan, g.nama_guru AS wali_kelas
+FROM siswa s
+JOIN jurusan j ON s.id_jurusan = j.id_jurusan
+JOIN guru g ON s.id_guru = g.id_guru;
+
+6. Hasil query akan menampilkan:
+
+
+| id\_siswa | nama\_siswa  | nis     | nama\_jurusan                | wali\_kelas  |
+| --------- | ------------ | ------- | ---------------------------- | ------------ |
+| 1         | Acha Syahkir | 2023001 | Rekayasa Perangkat Lunak     | Suangli |
+| 2         | Al-Fathan  | 2023002 | Rekayasa Perangkat Lunak     | Suangli|
+| 3         | Joko Saputra | 2023003 | Teknik Komputer dan Jaringan | Radiffa Gunawan|
+
+
+
+
+
+
+
+
+
+
+
